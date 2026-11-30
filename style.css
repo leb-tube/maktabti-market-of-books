@@ -1,0 +1,272 @@
+
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --success: #16a34a;
+      --danger: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+    body { background-color: var(--bg); color: var(--text-main); padding-bottom: 5rem; }
+
+    /* الهيدر وشريط البحث */
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+      color: white;
+      padding: 2.5rem 1rem;
+      text-align: center;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+    }
+    header h1 { font-size: 2.2rem; margin-bottom: 0.5rem; }
+    header p { color: #dbeafe; margin-bottom: 1rem; }
+
+    .search-container {
+      max-width: 600px;
+      margin: 0 auto;
+      position: relative;
+    }
+    .search-container input {
+      width: 100%;
+      padding: 1rem 1.5rem;
+      border-radius: 50px;
+      border: none;
+      font-size: 1rem;
+      box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+      outline: none;
+    }
+
+    /* الحاوية الرئيسية وشبكة الكتب */
+    .container { max-width: 1200px; margin: 2rem auto; padding: 0 1rem; }
+
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .book-card {
+      position: relative;
+      background: var(--card-bg);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+    .book-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    .book-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      background-color: #e2e8f0;
+    }
+    .book-info {
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      justify-content: space-between;
+    }
+    .book-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .book-author { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem; }
+    .book-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+      padding-top: 1rem;
+      border-top: 1px solid #f1f5f9;
+      gap: 0.5rem;
+    }
+
+    /* السعر الحالي + السعر المشطوب */
+    .price-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 0.4rem;
+    }
+    .book-price-old {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-decoration: line-through;
+      text-decoration-color: var(--danger);
+      text-decoration-thickness: 2px;
+    }
+    .book-price {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .add-cart-btn {
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      padding: 0.55rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .add-cart-btn:hover { background-color: var(--primary-hover); }
+    .add-cart-btn:active { transform: scale(0.96); }
+    .add-cart-btn.added { background-color: var(--success); }
+
+    .status-msg { text-align: center; font-size: 1.2rem; color: var(--text-muted); margin-top: 3rem; }
+
+    /* زر السلة العائم */
+    .floating-cart-btn {
+      position: fixed;
+      bottom: 70px;
+      left: 20px;
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      padding: 0.85rem 1.4rem;
+      font-size: 1rem;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.4);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      z-index: 900;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .floating-cart-btn:hover {
+      background-color: var(--primary-hover);
+      transform: scale(1.05);
+    }
+    .cart-badge {
+      background-color: var(--danger);
+      color: white;
+      border-radius: 50%;
+      padding: 0.15rem 0.55rem;
+      font-size: 0.85rem;
+    }
+
+    /* نافذة السلة المنبثقة (Modal) */
+    .cart-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      padding: 1rem;
+    }
+    .cart-overlay.open { display: flex; }
+
+    .cart-modal {
+      background: white;
+      width: 100%;
+      max-width: 500px;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2);
+      display: flex;
+      flex-direction: column;
+      max-height: 85vh;
+    }
+    .cart-header {
+      background: #1e3a8a;
+      color: white;
+      padding: 1.2rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .cart-header h2 { font-size: 1.25rem; }
+    .close-cart {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .cart-items {
+      padding: 1.2rem 1.5rem;
+      overflow-y: auto;
+      flex-grow: 1;
+    }
+    .empty-cart-msg {
+      text-align: center;
+      color: var(--text-muted);
+      padding: 2rem 0;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.8rem 0;
+      border-bottom: 1px solid #f1f5f9;
+      gap: 0.8rem;
+    }
+    .cart-item-info { flex-grow: 1; }
+    .cart-item-title { font-weight: 700; font-size: 1rem; }
+    .cart-item-price { color: var(--primary); font-size: 0.9rem; font-weight: 600; }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .qty-btn:hover { background: #e2e8f0; }
+    .remove-item-btn {
+      background: none;
+      border: none;
+      color: var(--danger);
+      cursor: pointer;
+      font-size: 1.1rem;
+      margin-right: 0.4rem;
+    }
+
+    .cart-footer {
+      padding: 1.2rem 1.5rem;
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+    }
+    .cart-total-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    .checkout-btn {
+      width: 100%;
+      background-color: var(--success);
+      color: white;
+      border: none;
+      padding: 0.9rem;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .checkout-btn:hover { background-color: #15803d; }
+    .checkout-btn:disabled { background-color: #94a3b8; cursor: not-allowed; }
