@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://github.com/leb-tube/maktabti-market-of-books/blob/main/pisc.jpg?raw=true" />
 <meta property="og:url" content="https://leb-tube.github.io/maktabti-market-of-books/" />
 <meta property="og:type" content="website" />
-<!-- Meta Pixel Code -->
+
 <script>
 !function(f,b,e,v,n,t,s)
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -46,12 +46,12 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
     <div id="books-list" class="books-grid"></div>
   </div>
 
-  <!-- زر السلة العائم -->
+  
   <button class="floating-cart-btn" id="open-cart-btn">
     🛒 السلة <span class="cart-badge" id="cart-count">0</span>
   </button>
 
-  <!-- نافذة السلة -->
+  
   <div class="cart-overlay" id="cart-overlay">
     <div class="cart-modal">
       <div class="cart-header">
@@ -89,7 +89,6 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
     const searchInput = document.getElementById("search-input");
     const loadingMsg = document.getElementById("loading");
 
-    // عناصر السلة
     const cartOverlay = document.getElementById("cart-overlay");
     const openCartBtn = document.getElementById("open-cart-btn");
     const closeCartBtn = document.getElementById("close-cart-btn");
@@ -105,13 +104,11 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
     const PHONE_NUMBER = "96170290428";
     const fmtPrice = (n) => Number(n.toFixed(2)).toString();
 
-    // حفظ السلة وتحديث الواجهة
     function saveAndUpdateCart() {
       localStorage.setItem("maktabti_cart", JSON.stringify(cart));
       renderCart();
     }
 
-    // إضافة كتاب للسلة
     function addToCart(book, btnElement) {
       const existingItem = cart.find(item => item.id === book.id);
       if (existingItem) {
@@ -141,7 +138,6 @@ if (typeof fbq !== 'undefined') {
       }
     }
 
-    // عرض محتويات السلة
     function renderCart() {
       const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
       cartCountBadge.textContent = totalItems;
@@ -181,7 +177,6 @@ if (typeof fbq !== 'undefined') {
       cartTotalPriceEl.textContent = `${fmtPrice(totalPrice)} $`;
     }
 
-    // التحكم في أزرار (+ / - / حذف) داخل السلة
     cartItemsContainer.addEventListener("click", (e) => {
       const btn = e.target.closest("button");
       if (!btn) return;
@@ -202,7 +197,6 @@ if (typeof fbq !== 'undefined') {
       saveAndUpdateCart();
     });
 
-    // إرسال الطلب عبر واتساب
     whatsappCheckoutBtn.addEventListener("click", () => {
       if (cart.length === 0) return;
 
@@ -224,14 +218,12 @@ if (typeof fbq !== 'undefined') {
       window.open(whatsappUrl, "_blank", "noopener");
     });
 
-    // فتح وإغلاق نافذة السلة
     openCartBtn.addEventListener("click", () => cartOverlay.classList.add("open"));
     closeCartBtn.addEventListener("click", () => cartOverlay.classList.remove("open"));
     cartOverlay.addEventListener("click", (e) => {
       if (e.target === cartOverlay) cartOverlay.classList.remove("open");
     });
 
-    // جلب الكتب من Firestore
     async function fetchBooks() {
       try {
         const querySnapshot = await getDocs(collection(db, "Books"));
@@ -247,7 +239,6 @@ if (typeof fbq !== 'undefined') {
       }
     }
 
-    // عرض الكتب في الصفحة
     function renderBooks(books) {
       container.innerHTML = "";
       if (books.length === 0) {
@@ -286,7 +277,6 @@ if (typeof fbq !== 'undefined') {
       });
     }
 
-    // تفعيل البحث الفوري
     searchInput.addEventListener("input", (e) => {
       const searchTerm = e.target.value.toLowerCase().trim();
       const filtered = allBooks.filter(book =>
@@ -296,7 +286,6 @@ if (typeof fbq !== 'undefined') {
       renderBooks(filtered);
     });
 
-    // عداد الزيارات
    async function updatePageViews() {
   const viewsElement = document.getElementById("views-count");
   const statsRef = doc(db, "visitors", "stats");
@@ -305,14 +294,12 @@ if (typeof fbq !== 'undefined') {
     let updates = {};
     let shouldUpdate = false;
 
-    // 1. تتبع الجلسات (الزيارات العامة)
     if (!sessionStorage.getItem("visited_session")) {
       updates.count = increment(1);
       sessionStorage.setItem("visited_session", "true");
       shouldUpdate = true;
     }
 
-    // 2. تتبع الزوار لأول مرة (Unique Visitors)
     if (!localStorage.getItem("first_time_visitor")) {
       updates.unique_visitors = increment(1); // تأكد من إضافة حقل unique_visitors في Firebase بقيمة 0
       localStorage.setItem("first_time_visitor", "true");
@@ -327,7 +314,7 @@ if (typeof fbq !== 'undefined') {
     const docSnap = await getDoc(statsRef);
     if (docSnap.exists()) {
       viewsElement.textContent = docSnap.data().count;
-      // يمكنك أيضاً عرض عدد الزوار الفريدين إذا أردت عبر: docSnap.data().unique_visitors
+
     }
   } catch (error) {
     console.error("خطأ في تحديث العداد:", error);
@@ -341,3 +328,4 @@ if (typeof fbq !== 'undefined') {
   </script>
 </body>
 </html>
+
